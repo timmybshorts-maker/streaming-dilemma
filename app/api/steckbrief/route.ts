@@ -5,23 +5,30 @@ import { fallbackSteckbrief, type ChoiceLog } from '@/lib/dilemmas'
 export const maxDuration = 30
 
 const steckbriefSchema = z.object({
-  alias: z
+  deckname: z
     .string()
-    .describe('Ein absurd witziger, erfundener Streamer-Titel/Spitzname, 2-5 Wörter, deutsch.'),
-  urteil: z
+    .describe('Ein sehr kurzer, witziger Spitzname in GROSSBUCHSTABEN (maximal 2 bis 3 Wörter, garantiert einzeilig).'),
+// 1-2 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen. (Maximum 2 Sätze)
+  erscheinung: z
     .string()
-    .describe('Ein einziger, gnadenlos witziger Urteils-Satz der KI über den Spieler.'),
+    .describe('1-2 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.'),
+  // 1-2 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen. (Maximum 2 Sätze)
   eigenschaften: z
-    .array(z.string())
-    .length(3)
-    .describe('Genau 3 kurze, überspitzt lustige Charaktereigenschaften basierend auf den Entscheidungen.'),
-  diagnose: z.string().describe('Eine finale, komödiantische "Diagnose" in einem Satz.'),
-  gefahrenstufe: z
-    .number()
-    .int()
-    .min(1)
-    .max(10)
-    .describe('Eine augenzwinkernde Gefahrenstufe von 1 (harmlos) bis 10 (Weltuntergang).'),
+    .string()
+    .describe('1-2 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.'),
+  // 1-2 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:..."). (Maximum 2 Sätze)
+// 2-3 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.
+  erscheinung: z
+    .string()
+    .describe('2-3 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.'),
+  // 2-3 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.
+  eigenschaften: z
+    .string()
+    .describe('2-3 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.'),
+  // 2-3 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:...").
+  sichtung: z
+    .string()
+    .describe('2-3 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:...").'),
 })
 
 export async function POST(req: Request) {
@@ -42,16 +49,13 @@ export async function POST(req: Request) {
       model: 'openai/gpt-4.1-mini',
       output: Output.object({ schema: steckbriefSchema }),
       system:
-        'Du bist eine chaotische, schlagfertige KI-Jury in einer deutschen Twitch-Gameshow ' +
-        'namens "Etzala Entscheiden! - Meddl-Duell". Dein Humor ist absurd, frech und liebevoll ' +
-        'beleidigend im Stil deutscher Streamer-Memes (Meddl-Kultur), aber niemals ernsthaft ' +
-        'verletzend, diskriminierend oder vulgär. Du erstellst einen lustigen Steckbrief über den ' +
-        'Spieler ausschließlich anhand seiner absurden Entscheidungen. Antworte immer auf Deutsch.',
-      prompt:
-        `Ein Streamer hat in einem "Entweder-Oder"-Spiel folgende absurde Entscheidungen getroffen:\n\n` +
-        `${decisionText || 'Noch keine Entscheidungen.'}\n\n` +
-        `Erstelle daraus einen übertrieben lustigen Steckbrief.`,
-    })
+        'Du bist ein kreativer, humorvoller und sprachlich präziser Steckbrief-Autor in einer Gameshow. ' +
+        'Deine Aufgabe: Analysiere die getroffenen Entscheidungen des Users und formuliere absolut logische, grammatikalisch saubere und verständliche Sätze. ' +
+        'Keine wirren Wortketten oder Floskeln. Jeder Unterpunkt besteht aus genau 1 bis 2 klaren Sätzen. ' +
+        'Der Deckname darf maximal 2 bis 3 Wörter lang sein, damit er in einer einzigen Zeile bleibt. ' +
+        'Antworte immer auf Deutsch.',
+      prompt: `Hier sind die Entscheidungen des Users:\n\n${decisionText}\n\nErstelle daraus den ultimativen Wanted-Steckbrief als JSON-Objekt mit den Feldern: deckname, erscheinung, eigenschaften, sichtung.`,
+    });
 
     return Response.json(output)
   } catch (error) {

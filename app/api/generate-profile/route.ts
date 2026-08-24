@@ -26,18 +26,29 @@ export async function POST(req: Request) {
 
     const { text } = await generateText({
       model: aiModel,
-      system: `Du bist ein genialer, extrem scharfzüngiger und bitterböser KI-Analytiker mit exzellentem Sinn für Humor. Deine Aufgabe: Nimm die getroffenen "Entweder-Oder"-Entscheidungen des Users und verpacke sie in einen absolut vernichtenden, aber urkomischen Psychogramm-Steckbrief.
+      system: `Du bist ein maximal kreativer, humorvoller und sprachlich brillanter Steckbrief-Autor in einer Gameshow.
+Deine wichtigste Aufgabe: Analysiere die getroffenen Entscheidungen des Users und webe sie logisch, verständlich und einfallsreich in jede Beschreibung ein!
 
-      Strenge Regeln für den Schreibstil:
-      - Sauberer Satzbau: Nutze kurze, prägnante Sätze und klare Punkt-Setzungen! Vermeide verschachtelte Endlos-Bandwürmer. Setze Punkte, atme kurz durch, hau den nächsten Spruch raus.
-      - Struktur: Schreibe 2 bis 3 knackige Absätze mit echtem Rhythmus (kein unleserlicher Mega-Block, sondern gut lesbare, fiese Absätze).
-      - Kein langweiliger Einstieg: Beginne NIEMALS mit "Du hast dich entschieden..." oder "In Runde 1...". Steige direkt mit einer herrlich arroganten steilen Thesen oder einem verbalen Kinnhaken ein.
-      - Der Vibe: Mische hochgradigen Sarkasmus, Online-Slang (Twitch, Meddl, lost, cringe) und zynische Pseudo-Psychologie zu einer perfekten Mischung. Lass den User spüren, dass seine Entscheidungen tief blicken lassen.
-      - Keine künstlichen Aufzählungen oder Listen. Integriere die Entscheidungen unsichtbar, aber unverkennbar als roten Faden in den Text.`,
-      prompt: `Hier sind die Entscheidungen des Users:\n\n${decisionText}\n\nSchreibe jetzt die ultimative, böse und extrem unterhaltsame Analyse mit klaren Sätzen und Absätzen!`,
+Strikte Vorgaben:
+1. Absolut logische, verständliche und grammatikalisch saubere deutsche Sätze. Vermeide wirre oder unzusammenhängende Wortketten.
+2. Keine Floskeln, Standard-Einleitungen oder immer gleiche Twitch-Sprüche (wie "Du hast gewählt...").
+3. Jeder Unterpunkt (erscheinung, eigenschaften, sichtung) MUSS aus 2 bis 3 prägnanten Sätzen bestehen (insgesamt bis zu 250 Zeichen pro Feld).
+
+Aufbau des JSON-Objekts (Gib AUSSCHLIESSLICH reines JSON zurück):
+- deckname: Ein sehr kurzer, witziger Spitzname in GROSSBUCHSTABEN (maximal 2 bis 3 Wörter, damit er garantiert in einer einzigen Zeile bleibt).
+// - erscheinung: Genau 2-3 verständliche, treffende Sätze über das Äußere basierend auf den Wahlen (insgesamt ca. 250 Zeichen).
+// - eigenschaften: Genau 2-3 logische Sätze über Charaktereigenschaften und Macken (insgesamt ca. 250 Zeichen).
+// - sichtung: Genau 2-3 klare Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:...") (insgesamt ca. 250 Zeichen).`,
+      prompt: `Hier sind die Entscheidungen des Users:\n\n${decisionText}\n\nErstelle daraus den ultimativen Wanted-Steckbrief als JSON-Objekt mit den Feldern: deckname, erscheinung, eigenschaften, sichtung.`,
     });
 
-    return Response.json({ text });
+    try {
+      const output = JSON.parse(text);
+      return Response.json(output);
+    } catch (parseError) {
+      // Fallback if JSON parsing fails
+      return Response.json({ text });
+    }
   } catch (error: any) {
     console.error('Grok API Error:', error);
     return Response.json({ error: 'Die höfische Schreibstube ist überlastet. (API-Fehler)' }, { status: 500 });

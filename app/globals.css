@@ -203,34 +203,30 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html, body {
-    height: 100%;
+  html {
+    min-height: 100%;
     width: 100%;
-    margin: 0;
-    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   body {
     @apply bg-background text-foreground;
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
     position: relative;
-    overflow-x: hidden;
   }
   
   /* Video Background */
   #video-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
     pointer-events: none;
   }
   
   /* Background overlay for content visibility */
   body::before {
     content: '';
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -252,7 +248,7 @@
   
   body::after {
     content: '';
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -524,6 +520,65 @@ button:hover::before {
     0 0 30px oklch(0.63 0.25 25 / 0.7),
     0 0 60px oklch(0.72 0.18 80 / 0.3),
     0 10px 30px rgba(0,0,0,0.6);
+}
+
+.medieval-hero-button {
+  background: linear-gradient(to bottom, #8b1a1a, #5c0a0a);
+  border: 4px solid #b8860b;
+  color: #f5deb3;
+  padding: 1.5rem 3rem;
+  font-size: 1.75rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border-radius: 0.5rem;
+  position: relative;
+  transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    0 10px 20px rgba(0,0,0,0.6),
+    inset 0 2px 0 rgba(255,255,255,0.1),
+    0 0 30px rgba(139, 26, 26, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.medieval-hero-button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: 0.8rem;
+  pointer-events: none;
+}
+
+.medieval-hero-button:hover {
+  transform: scale(1.05) translateY(-5px);
+  background: linear-gradient(to bottom, #a52a2a, #7b1a1a);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.8),
+    0 0 50px rgba(184, 134, 11, 0.4),
+    inset 0 2px 0 rgba(255,255,255,0.2);
+  color: #ffffff;
+}
+
+.medieval-hero-button .button-ornament {
+  font-size: 2.5rem;
+  color: #b8860b;
+  text-shadow: 0 0 15px rgba(184, 134, 11, 0.8);
+  transition: all 0.4s ease;
+}
+
+.medieval-hero-button:hover .button-ornament {
+  transform: rotate(360deg) scale(1.2);
+  color: #ffd700;
+}
+
+.medieval-hero-button:active {
+  transform: scale(0.95) translateY(2px);
 }
 
 /* Card Rank Badge */
