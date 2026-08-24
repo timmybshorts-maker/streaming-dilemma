@@ -161,7 +161,7 @@ export default function CardEditor({ cards, onRefresh }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="col-span-1 max-h-[500px] overflow-auto">
+        <div className="col-span-1">
           <ul className="space-y-2">
             {cards.map((c) => (
               <li key={c.id} className="flex items-center justify-between rounded-md border-2 border-[var(--color-bronze)] p-2 gold-frame bg-card/50">

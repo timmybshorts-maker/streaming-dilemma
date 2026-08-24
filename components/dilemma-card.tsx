@@ -74,13 +74,13 @@ export function DilemmaCard({ option, side, onChoose, disabled }: DilemmaCardPro
       exit={{ opacity: 0, y: -20, scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
       style={{ perspective: 1000 }}
-      className="flex h-full w-full max-w-[26rem] md:max-w-[28rem] mx-auto flex-col"
+      className="flex h-[750px] w-[435px] max-w-full mx-auto flex-col select-none shrink-0"
     >
       <motion.div
         whileHover={disabled ? undefined : { y: -10, scale: 1.02, rotate: side === 'a' ? -1.5 : 1.5 }}
         transition={{ duration: 0 }}
         className={cn(
-          'group relative flex h-full flex-1 flex-col rounded-[2rem] border-[6px] border-[#6b4500]/40 p-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.8)]',
+          'group relative flex h-full w-full flex-col justify-between rounded-[2rem] border-[6px] border-[#6b4500]/40 p-4 shadow-[0_15px_35px_rgba(0,0,0,0.8)] overflow-hidden',
           cfg.cardBg,
           cfg.borderGlow,
           cfg.hover
@@ -93,20 +93,20 @@ export function DilemmaCard({ option, side, onChoose, disabled }: DilemmaCardPro
         <CelticCorner position="bottom-right" />
 
         {/* Triple inner detailed gold/bronze gothic style layout borders */}
-        <div className="absolute inset-1 rounded-[1.8rem] border-2 border-dashed border-[var(--color-gold)]/40 pointer-events-none" />
-        <div className="absolute inset-2.5 rounded-[1.6rem] border border-[var(--color-gold)]/15 pointer-events-none" />
+        <div className="absolute inset-1.5 rounded-[1.8rem] border-2 border-dashed border-[var(--color-gold)]/40 pointer-events-none" />
+        <div className="absolute inset-3 rounded-[1.6rem] border border-[var(--color-gold)]/15 pointer-events-none" />
         <div className="absolute inset-4 rounded-[1.4rem] border-2 border-double border-[var(--color-gold)]/10 pointer-events-none" />
 
         {/* Seal Badge in top-left */}
         <div className={cn(
-          'absolute top-2 left-2 z-30 size-11 rounded-full bg-gradient-to-br from-[var(--color-gold)] to-[#8b6508] border-2 border-white/40 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105',
+          'absolute top-3 left-3 z-30 size-12 rounded-full bg-gradient-to-br from-[var(--color-gold)] to-[#8b6508] border-2 border-white/40 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105',
           cfg.glow
         )}>
-          <span className="font-medieval text-lg font-bold text-black drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">{cfg.rank}</span>
+          <span className="font-medieval text-xl font-bold text-black drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">{cfg.rank}</span>
         </div>
 
         {/* Arched Picture Frame (artwork) with medieval stone-carved look */}
-        <div className="relative mx-auto mt-5 w-[94%] aspect-[4/3] rounded-t-[4.5rem] overflow-hidden border-[5px] border-double border-[var(--color-gold)] bg-black shadow-[inset_0_4px_25px_rgba(0,0,0,0.95),0_8px_20px_rgba(0,0,0,0.7)] shrink-0">
+        <div className="relative mx-auto mt-4 w-[94%] h-[235px] rounded-t-[4rem] overflow-hidden border-[5px] border-double border-[var(--color-gold)] bg-black shadow-[inset_0_4px_25px_rgba(0,0,0,0.95),0_8px_20px_rgba(0,0,0,0.7)] shrink-0">
           <Image
             src={option.image || '/placeholder.svg'}
             alt={option.statement}
@@ -119,53 +119,53 @@ export function DilemmaCard({ option, side, onChoose, disabled }: DilemmaCardPro
         </div>
 
         {/* Center Golden Separator Shield */}
-        <div className="relative flex items-center justify-center -my-3.5 z-10 w-[94%] mx-auto">
+        <div className="relative flex items-center justify-center -my-3 z-10 w-[94%] mx-auto shrink-0 h-6">
           <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent" />
-          <div className="absolute bg-gradient-to-br from-[var(--color-gold)] to-[#8b6508] border-2 border-white/30 size-8 rotate-45 flex items-center justify-center shadow-md">
-            <span className="text-[13px] text-black font-bold -rotate-45 leading-none">{cfg.emoji}</span>
+          <div className="absolute bg-gradient-to-br from-[var(--color-gold)] to-[#8b6508] border-2 border-white/35 size-9 rotate-45 flex items-center justify-center shadow-md">
+            <span className="text-sm text-black font-bold -rotate-45 leading-none">{cfg.emoji}</span>
           </div>
         </div>
 
         {/* Parchment Text Box & Choosing Control - Styled with calligraphic, medieval flair */}
-        <div className="flex-1 flex flex-col justify-between mx-auto mt-5 mb-2 w-[94%] bg-gradient-to-b from-[#fdf6e2] via-[#f5e6d3] to-[#dfcfb7] border-[3px] border-[#8c6d4f] shadow-[inset_0_0_20px_rgba(90,60,30,0.5),0_10px_20px_rgba(0,0,0,0.5)] rounded-b-2xl p-4 text-[#2b1704] z-10 relative">
+        <div className="flex-1 flex flex-col justify-between min-h-0 mx-auto mt-3 mb-3 w-[94%] bg-gradient-to-b from-[#fdf6e2] via-[#f5e6d3] to-[#dfcfb7] border-[3px] border-[#8c6d4f] shadow-[inset_0_0_20px_rgba(90,60,30,0.5),0_10px_20px_rgba(0,0,0,0.5)] rounded-b-2xl p-5 text-[#2b1704] z-10 relative overflow-hidden">
           {/* Subtle medieval parchment texture overlay */}
           <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none rounded-b-xl" />
           
-          <div className="flex flex-1 items-center justify-center py-2 min-h-[6.5rem] relative z-10">
-            <p className="text-balance text-center text-xl md:text-2xl font-black leading-tight font-serif text-[#321a04] drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
+          <div className="flex flex-1 min-h-0 items-center justify-center py-1 relative z-10 overflow-hidden">
+            <p className="text-balance text-center text-2xl font-black leading-tight font-serif text-[#321a04] drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
               {option.statement}
             </p>
           </div>
 
           {/* 3 attributes on card parchment with elegant gold border style */}
-          <div className="mt-3 pt-3 border-t-2 border-double border-[#8c6d4f]/40 flex flex-wrap gap-1.5 items-center justify-center relative z-10">
+          <div className="mt-2 pt-2 border-t border-[#8c6d4f]/30 flex flex-wrap gap-2 items-center justify-center relative z-10 shrink-0 min-h-[2.5rem]">
             {option.attributes && option.attributes.slice(0, 3).map((attr, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded bg-[#8c6d4f]/15 border border-[#8c6d4f]/40 text-[10px] md:text-[11px] font-black text-[#4a2b0f] font-serif uppercase tracking-wider whitespace-nowrap shadow-[0_2px_4px_rgba(0,0,0,0.1)] hover:bg-[#8c6d4f]/25 transition-colors duration-150"
+                className="px-2.5 py-1 rounded bg-[#8c6d4f]/10 border border-[#8c6d4f]/30 text-[11px] font-black text-[#4a2b0f] font-serif uppercase tracking-wider whitespace-nowrap shadow-sm hover:bg-[#8c6d4f]/20 transition-colors duration-150"
               >
                 📜 {attr || 'N/A'}
               </span>
             ))}
             {(!option.attributes || option.attributes.length === 0) && (
-              <span className="text-[10px] text-[#5c3c1e]/60 font-serif italic">Keine Attribute</span>
+              <span className="text-[11px] text-[#5c3c1e]/60 font-serif italic">Keine Attribute</span>
             )}
           </div>
         </div>
 
-        {/* Choose Button */}
-        <div className="px-3 pb-3 pt-2 shrink-0">
+        {/* Choose Button - Anchored inside the bottom of the card frame */}
+        <div className="w-[94%] mx-auto mb-3 shrink-0 h-[70px]">
           <motion.button
             type="button"
             onClick={onChoose}
             disabled={disabled}
             whileTap={disabled ? undefined : { scale: 0.98 }}
             className={cn(
-              'inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 px-5 py-5 text-2xl font-black uppercase tracking-widest transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 relative z-20 font-medieval',
+              'inline-flex w-full h-full items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-3xl font-black uppercase tracking-widest transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 relative z-20 font-medieval shadow-md',
               cfg.button
             )}
           >
-            Wählen
+            WÄHLEN
           </motion.button>
         </div>
 

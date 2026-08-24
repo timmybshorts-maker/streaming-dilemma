@@ -67,11 +67,10 @@ export type ChoiceLog = {
 }
 
 export type Steckbrief = {
-  alias: string
-  urteil: string
-  eigenschaften: string[]
-  diagnose: string
-  gefahrenstufe: number
+  deckname: string
+  erscheinung: string
+  eigenschaften: string
+  sichtung: string
 }
 
 const aliasPool = [
@@ -100,10 +99,12 @@ export function fallbackSteckbrief(choices: ChoiceLog[]): Steckbrief {
   const seed = choices.reduce((s, c) => s + c.side.charCodeAt(0) + c.round, 0)
   const pick = <T,>(arr: T[], offset = 0) => arr[(seed + offset) % arr.length]
   return {
-    alias: pick(aliasPool),
-    urteil: randomVerdict(),
-    eigenschaften: [pick(eigenschaftenPool, 1), pick(eigenschaftenPool, 3), pick(eigenschaftenPool, 5)],
-    diagnose: 'Diagnose: Terminal chronisch online. Behandlung zwecklos, aber unterhaltsam.',
-    gefahrenstufe: 3 + (seed % 3),
+    deckname: pick(aliasPool).toUpperCase(),
+    erscheinung:
+      'Trägt einen verschwitzten Gaming-Stuhl als Umhang und starrt gebannt auf leere Energydrink-Dosen. Wilde Wirbel am Kopf künden vom stundenlangen Tragen seines Headsets.',
+    eigenschaften:
+      'Besitzt die emotionale Stabilität eines WLAN-Signals im Keller und entscheidet mit der Präzision eines besoffenen Roombas. Kleinste Neckereien aus dem Chat provozieren augenblicklich epische Monologe.',
+    sichtung:
+      'Wurde zuletzt beim Versuch gesichtet, an der Kasse mit Twitch-Kanalpunkten zu bezahlen. Nach lautstarkem Protest flüchtete er mit einem Einkaufswagen voller Dosen im Zickzack-Kurs.',
   }
 }

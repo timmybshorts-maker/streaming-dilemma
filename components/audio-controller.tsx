@@ -1,14 +1,14 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Settings, Volume2, VolumeX, Music, Trees } from 'lucide-react'
+import { Settings, Music, Trees } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 export function AudioController() {
   const [isOpen, setIsOpen] = useState(false)
-  const [musicVolume, setMusicVolume] = useState(0.3)
-  const [ambientVolume, setAmbientVolume] = useState(0.2)
+  const [musicVolume, setMusicVolume] = useState(0.1)
+  const [ambientVolume, setAmbientVolume] = useState(0.6)
   const [selectedSong, setSelectedSong] = useState<'lugenlord' | 'etzala'>('lugenlord')
   
   const lugenlordRef = useRef<HTMLVideoElement>(null)
@@ -37,48 +37,39 @@ export function AudioController() {
     localStorage.setItem('audio-ambient-volume', ambientVolume.toString())
   }, [ambientVolume])
 
-  // Browser policy: audio often needs user interaction to start
-  const [hasInteracted, setHasInteracted] = useState(false)
-
   useEffect(() => {
-    if (!hasInteracted) return
-
-    if (selectedSong === 'lugenlord') {
-      if (etzalaRef.current) {
-        etzalaRef.current.pause()
-        etzalaRef.current.currentTime = 0
-      }
-      if (lugenlordRef.current) {
-        lugenlordRef.current.play().catch(console.error)
-      }
-    } else {
-      if (lugenlordRef.current) {
-        lugenlordRef.current.pause()
-        lugenlordRef.current.currentTime = 0
-      }
-      if (etzalaRef.current) {
-        etzalaRef.current.play().catch(console.error)
-      }
-    }
-  }, [selectedSong, hasInteracted])
-
-  useEffect(() => {
-    const handleInteraction = () => {
-      setHasInteracted(true)
+    const playAudio = () => {
       if (selectedSong === 'lugenlord') {
-        if (lugenlordRef.current) lugenlordRef.current.play().catch(console.error)
+        if (etzalaRef.current) etzalaRef.current.pause()
+        if (lugenlordRef.current) lugenlordRef.current.play().catch(() => {})
       } else {
-        if (etzalaRef.current) etzalaRef.current.play().catch(console.error)
+        if (lugenlordRef.current) lugenlordRef.current.pause()
+        if (etzalaRef.current) etzalaRef.current.play().catch(() => {})
       }
-      if (ambientRef.current) ambientRef.current.play().catch(console.error)
-      window.removeEventListener('click', handleInteraction)
-      window.removeEventListener('keydown', handleInteraction)
+
+      if (ambientRef.current) {
+        ambientRef.current.play().catch(() => {})
+      }
     }
-    window.addEventListener('click', handleInteraction)
-    window.addEventListener('keydown', handleInteraction)
+
+    playAudio()
+
+    const handleInteraction = () => {
+      playAudio()
+    }
+
+    window.addEventListener('click', handleInteraction, { passive: true })
+    window.addEventListener('keydown', handleInteraction, { passive: true })
+    window.addEventListener('mousemove', handleInteraction, { passive: true })
+    window.addEventListener('touchstart', handleInteraction, { passive: true })
+    window.addEventListener('scroll', handleInteraction, { passive: true })
+
     return () => {
       window.removeEventListener('click', handleInteraction)
       window.removeEventListener('keydown', handleInteraction)
+      window.removeEventListener('mousemove', handleInteraction)
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('scroll', handleInteraction)
     }
   }, [selectedSong])
 
@@ -89,7 +80,7 @@ export function AudioController() {
         ref={lugenlordRef}
         src="/lügenlord cropped.mov"
         loop
-        autoPlay={hasInteracted && selectedSong === 'lugenlord'}
+        autoPlay
         playsInline
         className="hidden"
       />
@@ -97,20 +88,20 @@ export function AudioController() {
         ref={etzalaRef}
         src="/etzela_song.wav"
         loop
-        autoPlay={hasInteracted && selectedSong === 'etzala'}
+        autoPlay
+        className="hidden"
       />
-      {/* forest short.mov is a video file, using video tag but keeping it hidden */}
       <video
         ref={ambientRef}
         src="/forest short.mov"
         loop
-        autoPlay={hasInteracted}
+        autoPlay
         playsInline
         className="hidden"
       />
 
-      {/* Toggle Button */}
-      <div className="fixed top-4 left-4 z-[60]">
+      {/* Toggle Button in Top Right */}
+      <div className="fixed top-4 right-4 z-[60]">
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="p-3 rounded-full bg-stone-900/80 border-2 border-[var(--color-gold)] text-[var(--color-gold)] shadow-[0_0_15px_rgba(255,215,0,0.3)] hover:scale-110 transition-all duration-200 backdrop-blur-md"
@@ -125,7 +116,7 @@ export function AudioController() {
               initial={{ opacity: 0, scale: 0.9, y: 10, x: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 10, x: 10 }}
-              className="absolute top-16 left-0 w-64 bg-stone-950/90 border-2 border-[var(--color-gold)] rounded-2xl p-6 backdrop-blur-xl shadow-[0_0_40px_rgba(0,0,0,0.8)] gold-frame z-[70]"
+              className="absolute top-16 right-0 w-64 bg-stone-950/90 border-2 border-[var(--color-gold)] rounded-2xl p-6 backdrop-blur-xl shadow-[0_0_40px_rgba(0,0,0,0.8)] gold-frame z-[70]"
             >
               <h3 className="font-medieval text-sm uppercase tracking-widest text-[var(--color-gold)] mb-6 text-center border-b border-[var(--color-gold)]/30 pb-2">
                 Audio-Steuerung
@@ -189,12 +180,6 @@ export function AudioController() {
                   />
                 </div>
               </div>
-
-              {!hasInteracted && (
-                <p className="mt-6 text-[10px] text-center text-stone-400 italic leading-tight">
-                  Klicke irgendwo auf die Seite, um das Audio zu aktivieren.
-                </p>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
