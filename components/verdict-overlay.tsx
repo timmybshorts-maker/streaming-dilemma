@@ -8,6 +8,7 @@ import html2canvas from 'html2canvas'
 type VerdictOverlayProps = {
   choice?: string | null
   steckbrief: Steckbrief | null
+  generatedText?: string | null
   analyzing: boolean
   round: number
   onNext: () => void
@@ -17,9 +18,11 @@ type VerdictOverlayProps = {
 export function VerdictOverlay({
   choice,
   steckbrief,
+  generatedText,
   analyzing,
   round,
   onNext,
+  choices,
 }: VerdictOverlayProps) {
   const posterRef = useRef<HTMLDivElement>(null)
 
