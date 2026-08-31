@@ -8,7 +8,7 @@ export function VideoBackground() {
     >
       <video
         id="video-background"
-        className="absolute top-0 left-0 w-full h-full min-w-full min-h-full object-cover border-0 p-0 m-0 scale-[1.15]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full min-w-full min-h-full object-cover border-0 p-0 m-0 scale-[1.35]"
         autoPlay
         loop
         muted
