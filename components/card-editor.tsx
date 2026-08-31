@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { DilemmaCard } from './dilemma-card'
 
 type Card = {
   id: string
@@ -161,23 +162,41 @@ export default function CardEditor({ cards, onRefresh }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="col-span-1">
-          <ul className="space-y-2">
+        <div className="md:col-span-1">
+          <h3 className="mb-3 text-sm font-bold ornament-top">Karten-Pool (Scrollbar)</h3>
+          <div className="h-[600px] overflow-y-auto space-y-2 border rounded-md p-2 bg-stone-900">
             {cards.map((c) => (
-              <li key={c.id} className="flex items-center justify-between rounded-md border-2 border-[var(--color-bronze)] p-2 gold-frame bg-card/50">
-                <button className="text-left" onClick={() => { setEditing(c); setIsNew(false) }}>
-                  <div className="font-bold text-sm">{c.statement.slice(0, 40) || 'Untitled'}</div>
-                  <div className="text-xs text-muted-foreground">Schwere: {c.severity}</div>
-                </button>
-                <div className="flex gap-2">
-                  <button onClick={() => handleDelete(c.id)} className="text-xs text-destructive hover:text-destructive/70 transition-colors">🗑️ Löschen</button>
-                </div>
-              </li>
+              <button key={c.id} onClick={() => { setEditing(c); setIsNew(false) }} className={`w-full text-left p-2 rounded-md border-2 ${editing.id === c.id ? 'border-[var(--color-gold)] bg-stone-800' : 'border-transparent bg-stone-800/50'}`}>
+                <div className="font-bold text-sm truncate">{c.statement.slice(0, 40) || 'Untitled'}</div>
+                <div className="text-xs text-muted-foreground">Schwere: {c.severity}</div>
+              </button>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-1">
+           <h3 className="mb-3 text-sm font-bold ornament-top">Vorschau</h3>
+           <div className="scale-75 origin-top -mt-20">
+            {/* Preview der aktuellen Karte */}
+            {editing.statement ? (
+              <div className="flex h-[750px] w-[435px] origin-top scale-[0.6]">
+                <DilemmaCard
+                  option={{
+                    id: editing.id,
+                    statement: editing.statement,
+                    image: editing.image,
+                    attributes: editing.attributes,
+                  }}
+                  side="a"
+                  onChoose={() => {}}
+                  disabled={true}
+                />
+              </div>
+            ) : <div className="h-[600px] w-[435px] flex items-center justify-center border-2 border-dashed">Keine Karte gewählt</div>}
+           </div>
+        </div>
+
+        <div className="md:col-span-1">
           <label className="block text-xs font-mono">Text</label>
           <textarea value={editing.statement} onChange={(e) => setEditing({ ...editing, statement: e.target.value })} className="mt-1 w-full rounded-md p-2" />
 

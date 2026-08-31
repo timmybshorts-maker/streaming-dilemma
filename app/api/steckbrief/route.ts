@@ -8,24 +8,12 @@ const steckbriefSchema = z.object({
   deckname: z
     .string()
     .describe('Ein sehr kurzer, witziger Spitzname in GROSSBUCHSTABEN (maximal 2 bis 3 Wörter, garantiert einzeilig).'),
-// 1-2 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen. (Maximum 2 Sätze)
   erscheinung: z
     .string()
-    .describe('1-2 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.'),
-  // 1-2 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen. (Maximum 2 Sätze)
+    .describe('2-3 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Wahlen.'),
   eigenschaften: z
     .string()
-    .describe('1-2 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.'),
-  // 1-2 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:..."). (Maximum 2 Sätze)
-// 2-3 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.
-  erscheinung: z
-    .string()
-    .describe('2-3 logische, verständliche und prägnante Sätze über das Äußere basierend auf den Entscheidungen.'),
-  // 2-3 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.
-  eigenschaften: z
-    .string()
-    .describe('2-3 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Entscheidungen.'),
-  // 2-3 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:...").
+    .describe('2-3 logische, verständliche Sätze über die Eigenschaften und Macken basierend auf den Wahlen.'),
   sichtung: z
     .string()
     .describe('2-3 klare, verständliche Sätze über ein witziges Szenario ("Zuletzt gesichtet bei:...").'),

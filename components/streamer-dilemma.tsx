@@ -401,7 +401,6 @@ export function StreamerDilemma() {
         {steckbrief !== null && (
           <VerdictOverlay
             steckbrief={steckbrief}
-            generatedText={generatedText}
             analyzing={analyzing}
             round={decided}
             onNext={handleNext}

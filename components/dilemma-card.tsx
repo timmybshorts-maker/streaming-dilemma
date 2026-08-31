@@ -106,7 +106,7 @@ export function DilemmaCard({ option, side, onChoose, disabled }: DilemmaCardPro
         </div>
 
         {/* Arched Picture Frame (artwork) with medieval stone-carved look */}
-        <div className="relative mx-auto mt-4 w-[94%] h-[235px] rounded-t-[4rem] overflow-hidden border-[5px] border-double border-[var(--color-gold)] bg-black shadow-[inset_0_4px_25px_rgba(0,0,0,0.95),0_8px_20px_rgba(0,0,0,0.7)] shrink-0">
+        <div className="relative mx-auto mt-4 w-[94%] h-[300px] rounded-t-[4rem] overflow-hidden border-[5px] border-double border-[var(--color-gold)] bg-black shadow-[inset_0_4px_25px_rgba(0,0,0,0.95),0_8px_20px_rgba(0,0,0,0.7)] shrink-0">
           <Image
             src={option.image || '/placeholder.svg'}
             alt={option.statement}
@@ -127,12 +127,12 @@ export function DilemmaCard({ option, side, onChoose, disabled }: DilemmaCardPro
         </div>
 
         {/* Parchment Text Box & Choosing Control - Styled with calligraphic, medieval flair */}
-        <div className="flex-1 flex flex-col justify-between min-h-0 mx-auto mt-3 mb-3 w-[94%] bg-gradient-to-b from-[#fdf6e2] via-[#f5e6d3] to-[#dfcfb7] border-[3px] border-[#8c6d4f] shadow-[inset_0_0_20px_rgba(90,60,30,0.5),0_10px_20px_rgba(0,0,0,0.5)] rounded-b-2xl p-5 text-[#2b1704] z-10 relative overflow-hidden">
+        <div className="flex-1 flex flex-col justify-between min-h-0 mx-auto mt-3 mb-3 w-[96%] bg-gradient-to-b from-[#fdf6e2] via-[#f5e6d3] to-[#dfcfb7] border-[3px] border-[#8c6d4f] shadow-[inset_0_0_20px_rgba(90,60,30,0.5),0_10px_20px_rgba(0,0,0,0.5)] rounded-b-2xl p-5 text-[#2b1704] z-10 relative overflow-hidden">
           {/* Subtle medieval parchment texture overlay */}
           <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none rounded-b-xl" />
           
           <div className="flex flex-1 min-h-0 items-center justify-center py-1 relative z-10 overflow-hidden">
-            <p className="text-balance text-center text-2xl font-black leading-tight font-serif text-[#321a04] drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
+            <p className="text-balance text-center text-xl font-black leading-tight font-serif text-[#321a04] drop-shadow-[0_1px_1px_rgba(255,255,255,0.6)]">
               {option.statement}
             </p>
           </div>
