@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Space_Grotesk, JetBrains_Mono, Crimson_Text, Cinzel } from 'next/font/google'
 import { VideoBackground } from '@/components/video-background'
 import { AudioController } from '@/components/audio-controller'
 import './globals.css'
@@ -13,6 +13,17 @@ const spaceGrotesk = Space_Grotesk({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
+})
+
+const crimsonText = Crimson_Text({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-crimson-text',
+})
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  variable: '--font-cinzel',
 })
 
 export const metadata: Metadata = {
@@ -33,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+    <html lang="de" className={`dark ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${crimsonText.variable} ${cinzel.variable}`}>
       <body className="bg-background font-serif antialiased">
         <VideoBackground />
         <AudioController />

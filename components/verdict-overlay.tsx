@@ -54,7 +54,7 @@ export function VerdictOverlay({
         />
 
         {/* Content Layer aligned to parchment region */}
-        <div className="relative h-full w-full flex flex-col pt-[15%] pb-[15%] px-[32%] text-[#3d2b1f] overflow-visible select-none">
+        <div className="relative h-full w-full flex flex-col pt-[15%] pb-[15%] px-[32%] text-[#3d2b1f] overflow-visible select-none steckbrief-container">
           {analyzing || !steckbrief ? (
             <div className="flex h-full flex-col items-center justify-center gap-4 py-12">
               <div className="flex gap-2">
@@ -80,7 +80,7 @@ export function VerdictOverlay({
             >
               {/* Deckname / Subtitle Header */}
               <div className="flex items-center justify-center text-center pb-4">
-                <h2 className="w-full truncate text-lg md:text-2xl font-black uppercase leading-none text-[#2b180e] font-sans drop-shadow-[0_1px_1px_rgba(255,255,255,0.4)]">
+                <h2 className="w-full truncate text-lg md:text-xl font-black uppercase leading-none text-[#2b180e] font-sans drop-shadow-[0_1px_1px_rgba(255,255,255,0.4)]">
                   {steckbrief.deckname}
                 </h2>
               </div>
@@ -89,30 +89,30 @@ export function VerdictOverlay({
               <div className="flex-1 flex flex-col justify-start gap-4 overflow-hidden">
                 {/* Erscheinungsbild */}
                 <div>
-                  <h3 className="font-serif font-extrabold text-base md:text-xl text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
+                  <h3 className="font-serif font-extrabold text-sm md:text-base text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
                     Erscheinungsbild:
                   </h3>
-                  <p className="text-base md:text-xl text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
+                  <p className="text-sm md:text-base text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
                     {steckbrief.erscheinung}
                   </p>
                 </div>
 
                 {/* Eigenschaften */}
                 <div>
-                  <h3 className="font-serif font-extrabold text-base md:text-xl text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
+                  <h3 className="font-serif font-extrabold text-sm md:text-base text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
                     Eigenschaften:
                   </h3>
-                  <p className="text-base md:text-xl text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
+                  <p className="text-sm md:text-base text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
                     {steckbrief.eigenschaften}
                   </p>
                 </div>
 
                 {/* Zuletzt gesichtet bei */}
                 <div>
-                  <h3 className="font-serif font-extrabold text-base md:text-xl text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
+                  <h3 className="font-serif font-extrabold text-sm md:text-base text-[#2b180e] underline decoration-1 mb-1 tracking-wide">
                     Zuletzt gesichtet bei:
                   </h3>
-                  <p className="text-base md:text-xl text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
+                  <p className="text-sm md:text-base text-[#2b180e] font-serif leading-tight font-medium italic whitespace-normal">
                     {steckbrief.sichtung}
                   </p>
                 </div>
